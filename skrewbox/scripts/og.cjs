@@ -14,13 +14,14 @@ const { chromium } = require('playwright'); const path = require('path');
     #og svg{width:1010px;height:auto;overflow:visible;display:block;margin-left:-8px}
     #og .tag{font:800 52px/1.1 Archivo,sans-serif;color:#f3e9d2;letter-spacing:-.01em;text-shadow:0 2px 18px #000;max-width:960px}
     #og .tag em{font-style:normal;color:#ff7a00}
-    #og .url{font:700 26px JetBrains Mono,monospace;color:#00e0c6;text-shadow:0 2px 10px #000}` });
+    #og .url{font:700 26px JetBrains Mono,monospace;color:#00e0c6;text-shadow:0 2px 10px #000}
+    #og .by{font:800 30px Archivo,sans-serif;color:#f3e9d2}` });
   await p.evaluate(() => {
     const t = document.querySelector('.title svg').cloneNode(true);
     t.querySelector('#tg').id = 'og-tg'; t.querySelector('#melt').id = 'og-melt'; t.querySelector('#melt-turb').id = 'og-turb';
     const tx = t.querySelector('text'); tx.setAttribute('fill', 'url(#og-tg)'); tx.setAttribute('filter', 'url(#og-melt)'); tx.setAttribute('stroke-width', '4');
     const d = document.createElement('div'); d.id = 'og';
-    d.innerHTML = '<div></div><div class="tag">Chop &amp; screw any track<br>in your browser. <em>Fuck fast. Go lean.</em></div><div class="url">kitanderson.fun</div>';
+    d.innerHTML = '<div></div><div class="tag">Chop &amp; screw any track<br>in your browser. <em>Fuck fast. Go lean.</em></div><div class="url"><span class="by">by Kit Anderson</span> · kitanderson.fun</div>';
     d.firstChild.appendChild(t); document.body.appendChild(d);
   });
   for (const [i, wait] of [[1, 6500]]) {
