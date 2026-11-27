@@ -20,7 +20,7 @@ const { chromium } = require('playwright'); const path = require('path');
     t.querySelector('#tg').id = 'og-tg'; t.querySelector('#melt').id = 'og-melt'; t.querySelector('#melt-turb').id = 'og-turb';
     const tx = t.querySelector('text'); tx.setAttribute('fill', 'url(#og-tg)'); tx.setAttribute('filter', 'url(#og-melt)'); tx.setAttribute('stroke-width', '4');
     const d = document.createElement('div'); d.id = 'og';
-    d.innerHTML = '<div></div><div class="tag">Chop &amp; screw any track<br>in your browser. <em>Slow it. Melt it.</em></div><div class="url">kitanderson.fun</div>';
+    d.innerHTML = '<div></div><div class="tag">Chop &amp; screw any track<br>in your browser. <em>Fuck fast. Go lean.</em></div><div class="url">kitanderson.fun</div>';
     d.firstChild.appendChild(t); document.body.appendChild(d);
   });
   for (const [i, wait] of [[1, 6500]]) {
