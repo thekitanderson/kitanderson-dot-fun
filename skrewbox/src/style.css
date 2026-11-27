@@ -785,3 +785,30 @@ html {
 .presets .hw-label {
   white-space: normal;
 }
+
+/* ---------- static credits (in index.html so crawlers see the links) ---------- */
+.credits {
+  position: relative;
+  z-index: 2;
+  max-width: 1600px;
+  padding: 0 16px 28px;
+  color: var(--dim);
+  font-size: 13px;
+}
+.credits-by {
+  margin: 0 0 8px;
+}
+.credits a {
+  color: var(--cream);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(243, 233, 210, 0.3);
+}
+.credits a:hover {
+  color: var(--teal);
+  border-color: var(--teal);
+}
+.credits-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}

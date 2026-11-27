@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b0710" />
-    <meta name="description" content="SKREWBOX: chop and screw any audio file in your browser. Two decks, varispeed, stutter chops, drop pads. Nothing uploads." />
+    <meta name="description" content="SKREWBOX by Kit Anderson: chop and screw any audio file in your browser. Two decks, varispeed, stutter chops, drop pads. Nothing uploads." />
     <title>SKREWBOX by Kit Anderson</title>
     <link rel="canonical" href="https://www.kitanderson.fun/" />
     <meta property="og:type" content="website" />
@@ -22,6 +22,79 @@
     <meta name="twitter:title" content="SKREWBOX by Kit Anderson" />
     <meta name="twitter:description" content="Chop &amp; screw any track in your browser. Fuck fast. Go lean." />
     <meta name="twitter:image" content="https://www.kitanderson.fun/og.jpg?v=3" />
+    <meta name="author" content="Kit Anderson" />
+    <meta name="robots" content="index, follow" />
+    <link rel="author" href="https://thekitanderson.com" />
+    <link rel="me" href="https://thekitanderson.com" />
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://thekitanderson.com/#person",
+          "name": "Kit Anderson",
+          "url": "https://thekitanderson.com",
+          "description": "Author, Artist, and Amateur Stuntman operating a private media kitchen in Truckee, California.",
+          "jobTitle": "Author, Artist, and Amateur Stuntman",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Truckee",
+            "addressRegion": "CA",
+            "addressCountry": "US"
+          },
+          "sameAs": [
+            "https://www.imdb.com/name/nm3556873/",
+            "https://readmorekit.com",
+            "https://kitanderson.art",
+            "https://kitanderson.tv",
+            "https://kitanderson.dev",
+            "https://mayorkitanderson.com",
+            "https://www.amazon.com/stores/author/B00C0VR8CK",
+            "https://www.youtube.com/@kitanderson",
+            "https://www.goodreads.com/author/show/7035088.Kit_Anderson",
+                "https://matadornetwork.com/author/kitanderson/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.kitanderson.fun/#website",
+          "url": "https://www.kitanderson.fun/",
+          "name": "kitanderson.fun",
+          "publisher": {
+            "@id": "https://thekitanderson.com/#person"
+          }
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://www.kitanderson.fun/#skrewbox",
+          "name": "SKREWBOX",
+          "alternateName": "SKREWBOX by Kit Anderson",
+          "url": "https://www.kitanderson.fun/",
+          "description": "Chop and screw any track in your browser: two varispeed decks, stutter chops, backspin and brake, drop pads, and a liquid-light show. Files never leave your browser.",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "Any (web browser)",
+          "browserRequirements": "Requires a modern browser with Web Audio and WebGL (Chrome recommended)",
+          "image": "https://www.kitanderson.fun/og.jpg",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "creator": {
+            "@id": "https://thekitanderson.com/#person"
+          },
+          "author": {
+            "@id": "https://thekitanderson.com/#person"
+          },
+          "isPartOf": {
+            "@id": "https://www.kitanderson.fun/#website"
+          }
+        }
+      ]
+    }
+    </script>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ff2a9d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%235b1fa8'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ff7a00'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,6 +104,21 @@
     <canvas id="liquid" aria-hidden="true"></canvas>
     <div id="grain" aria-hidden="true"></div>
     <div id="app"></div>
+    <footer class="credits">
+      <p class="credits-by">SKREWBOX by <a href="https://thekitanderson.com" rel="author">Kit Anderson</a>, Author, Artist, and Amateur Stuntman. Truckee, California.</p>
+      <nav class="credits-links" aria-label="Kit Anderson elsewhere">
+        <a href="https://thekitanderson.com" rel="me">thekitanderson.com</a>
+        <a href="https://readmorekit.com" rel="me">Books · readmorekit.com</a>
+        <a href="https://kitanderson.art" rel="me">Art · kitanderson.art</a>
+        <a href="https://kitanderson.tv" rel="me">Movies · kitanderson.tv</a>
+        <a href="https://kitanderson.dev" rel="me">kitanderson.dev</a>
+        <a href="https://mayorkitanderson.com" rel="me">Mayor of Lake Tahoe</a>
+        <a href="https://www.youtube.com/@kitanderson" rel="me">YouTube</a>
+        <a href="https://www.imdb.com/name/nm3556873/" rel="me">IMDb</a>
+        <a href="https://www.amazon.com/stores/author/B00C0VR8CK" rel="me">Amazon</a>
+        <a href="https://www.goodreads.com/author/show/7035088.Kit_Anderson" rel="me">Goodreads</a>
+      </nav>
+    </footer>
     <div id="strobe" aria-hidden="true"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
