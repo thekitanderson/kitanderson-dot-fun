@@ -155,10 +155,17 @@ export function btn(label: string, cls: string, down: () => void, up?: () => voi
   const b = h('button', `hw ${cls}`, { type: 'button' });
   b.append(h('span', 'hw-label', {}, label));
   if (key) b.append(h('span', 'hw-key', {}, key));
+  // Touch: one-shot buttons fire on lift, so a swipe that starts on one scrolls
+  // instead of triggering it. Momentary (hold) buttons fire on touch-down.
+  let pendingTap = false;
   b.addEventListener('pointerdown', (e) => {
     if (e.button !== 0) return;
-    b.setPointerCapture(e.pointerId);
     b.classList.add('down');
+    if (e.pointerType === 'touch' && !up) {
+      pendingTap = true;
+      return;
+    }
+    b.setPointerCapture(e.pointerId);
     down();
   });
   const release = () => {
@@ -166,8 +173,25 @@ export function btn(label: string, cls: string, down: () => void, up?: () => voi
     b.classList.remove('down');
     up?.();
   };
-  b.addEventListener('pointerup', release);
-  b.addEventListener('pointercancel', release);
+  b.addEventListener('pointerup', (e) => {
+    if (pendingTap) {
+      pendingTap = false;
+      b.classList.remove('down');
+      if (e.pointerType === 'touch') down();
+      return;
+    }
+    release();
+  });
+  b.addEventListener('pointercancel', () => {
+    pendingTap = false; // the browser took the touch for scrolling
+    release();
+  });
+  b.addEventListener('pointerleave', (e) => {
+    if (pendingTap && e.pointerType === 'touch') {
+      pendingTap = false;
+      b.classList.remove('down');
+    }
+  });
   b.addEventListener('lostpointercapture', release);
   b.addEventListener('keydown', (e) => {
     if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {

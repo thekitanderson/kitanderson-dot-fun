@@ -28,11 +28,10 @@ body {
   font-family: var(--sans);
   font-size: 14px;
   -webkit-font-smoothing: antialiased;
-  overscroll-behavior: none;
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 #liquid {
@@ -216,7 +215,7 @@ button.hw {
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: none;
+  touch-action: manipulation; /* let a swipe that starts on a button scroll the page */
   transition: background 60ms, box-shadow 60ms, transform 60ms;
 }
 button.hw:focus-visible {
@@ -456,6 +455,7 @@ button.hw.pad.fx.lit {
 .fader-h .fader-slot {
   width: 100%;
   height: 46px;
+  touch-action: pan-y; /* horizontal drag moves the fader, vertical swipe scrolls */
 }
 .fader-h {
   width: 100%;
@@ -775,7 +775,7 @@ kbd {
 }
 
 html {
-  overflow-x: hidden;
+  overflow-x: clip; /* clip, not hidden: hidden + touch breaks scrolling on Android */
 }
 @media (max-width: 560px) {
   .pad-grid {
