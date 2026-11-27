@@ -3,7 +3,7 @@
 // values (0..1 or -1..1) so a MIDI fader or jog can drive them unchanged.
 
 import type { Engine } from './audio/engine';
-import { state, normToRate, rateToNorm, toast } from './state';
+import { state, normToRate, rateToNorm, toast, masterGain } from './state';
 import type { Track } from './audio/analysis';
 
 export type DeckId = 0 | 1;
@@ -89,6 +89,16 @@ export function play(d: DeckId) {
     return;
   }
   dk.toggle();
+  warnIfMuted(d);
+}
+
+/** Playing a deck the crossfader has cut is the classic "why is it silent" trap. */
+function warnIfMuted(d: DeckId) {
+  const dk = deck(d);
+  if (!dk.playing) return;
+  const x = state.crossfader;
+  const muted = d === 0 ? x > 0.97 : x < 0.03;
+  if (muted) toast(`Deck ${d ? 'B' : 'A'} is playing but the crossfader is on ${d ? 'A' : 'B'}. Slide it ${d ? 'right' : 'left'} or hold ${d ? 'C' : 'Z'}.`);
 }
 
 /** Start/stop both decks together, keeping B's offset behind A. */
@@ -292,7 +302,7 @@ function applyFx() {
   E.setParam(E.echoSend.gain, f.echoMix * 0.85, 0.01);
   E.setParam(E.delay.delayTime, 0.06 + f.echoTime * 1.14, 0.08); // tape-style pitch smear on change
   E.setParam(E.echoFb.gain, f.echoFb * 0.9, 0.01);
-  E.setParam(E.master.gain, f.master, 0.01);
+  E.setParam(E.master.gain, masterGain(f.master), 0.01);
 }
 
 export function setFx(key: FxKey, v: number) {

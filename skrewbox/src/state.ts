@@ -25,7 +25,7 @@ export const state = {
   crossfader: 0, // 0 = A, 1 = B
   curve: 'smooth' as 'smooth' | 'cut',
   link: true,
-  fx: { filter: 1, reverb: 0.12, echoMix: 0, echoTime: 0.45, echoFb: 0.45, master: 0.85 },
+  fx: { filter: 1, reverb: 0.12, echoMix: 0, echoTime: 0.45, echoFb: 0.45, master: 30 / 38 },
   pads: Array.from({ length: 8 }, () => ({ name: '', vol: 0.8, rev: 0.3, echo: 0, lastFire: 0 })) as PadState[],
   strobe: false,
   film: true,
@@ -36,6 +36,15 @@ export const state = {
 
 function mkDeck(): DeckState {
   return { name: '', speedNorm: rateToNorm(1), volume: 0.9, offsetBeats: 0, inPoint: null, outPoint: null, taps: [] };
+}
+
+/** MASTER knob: 0..1 -> -30..+8 dB into the limiter. */
+export const MASTER_UNITY = 30 / 38;
+export function masterDb(v: number) {
+  return -30 + v * 38;
+}
+export function masterGain(v: number) {
+  return v < 0.01 ? 0 : Math.pow(10, masterDb(v) / 20);
 }
 
 export function normToRate(v: number) {

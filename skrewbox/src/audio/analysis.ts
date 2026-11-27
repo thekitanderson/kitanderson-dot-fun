@@ -9,6 +9,27 @@ export interface Track {
   binsPerSec: number;
   bpm: number; // detected source tempo (0 if unknown)
   anchor: number; // time (s) of a beat in the source
+  gain: number; // auto-gain applied on the deck (>= 1)
+}
+
+const TARGET_DB = -14; // gated RMS target, pre-limiter
+const MAX_BOOST_DB = 12;
+
+/** Gated RMS loudness (dBFS): ignores near-silent 400 ms blocks. */
+export function loudnessDb(m: Float32Array, sr: number): number {
+  const blk = Math.floor(sr * 0.4);
+  let sum = 0;
+  let n = 0;
+  for (let s = 0; s + blk <= m.length; s += blk) {
+    let e = 0;
+    for (let i = s; i < s + blk; i++) e += m[i] * m[i];
+    e /= blk;
+    if (e > 1e-5) {
+      sum += e;
+      n++;
+    }
+  }
+  return n ? 10 * Math.log10(sum / n) : -100;
 }
 
 export const BINS_PER_SEC = 150;
@@ -156,5 +177,7 @@ export function analyzeTrack(ctx: BaseAudioContext, buffer: AudioBuffer, name: s
     low[b] = ml;
   }
   const { bpm, anchor } = detectTempo(m, sr);
-  return { name, buffer, rev: reverse(ctx, buffer), peaks, low, binsPerSec: BINS_PER_SEC, bpm, anchor };
+  const boostDb = Math.min(MAX_BOOST_DB, Math.max(0, TARGET_DB - loudnessDb(m, sr)));
+  const gain = Math.pow(10, boostDb / 20);
+  return { name, buffer, rev: reverse(ctx, buffer), peaks, low, binsPerSec: BINS_PER_SEC, bpm, anchor, gain };
 }

@@ -1,7 +1,7 @@
 import * as A from '../actions';
 import type { DeckId } from '../actions';
 import type { Engine } from '../audio/engine';
-import { state, normToRate } from '../state';
+import { state, normToRate, masterDb, MASTER_UNITY } from '../state';
 import { h, knob, fader, btn, lit, text, onSync } from './widgets';
 import { drawScroll, drawOverview } from './waveform';
 import { KEYMAP_HELP } from '../input/keyboard';
@@ -51,7 +51,7 @@ function deckView(E: Engine, d: DeckId) {
   const title = h('div', 'deck-id', {}, d ? 'B' : 'A');
   const name = text(h('div', 'deck-name'), () => ds.name || 'Empty: drop a file here');
   const bpmBig = text(h('div', 'bpm-big'), () => (dk.bpm ? (dk.bpm * dk.speed).toFixed(1) : '--.-'));
-  const bpmSub = text(h('div', 'bpm-sub'), () => (dk.bpm ? `BPM · source ${dk.bpm.toFixed(1)}` : 'BPM · tap to set'));
+  const bpmSub = text(h('div', 'bpm-sub'), () => (dk.bpm ? `BPM · source ${dk.bpm.toFixed(1)}` : 'BPM · tap to set') + (dk.track && dk.track.gain > 1.05 ? ` · +${(20 * Math.log10(dk.track.gain)).toFixed(1)}dB auto` : ''));
   const rateTxt = text(h('div', 'rate-big'), () => `${dk.speed.toFixed(2)}x`);
   const load = btn('LOAD', 'sm', () => pickFile(AUDIO_ACCEPT, (f) => A.loadFile(d, f)));
   const tapB = btn('TAP', 'sm', () => A.tap(d));
@@ -167,7 +167,7 @@ function mixerView(E: Engine) {
     knob({ label: 'ECHO', get: () => f.echoMix, set: (v) => A.setFx('echoMix', v), def: 0 }),
     knob({ label: 'TIME', get: () => f.echoTime, set: (v) => A.setFx('echoTime', v), def: 0.45, fmt: (v) => `${Math.round((0.06 + v * 1.14) * 1000)}ms` }),
     knob({ label: 'FEEDBACK', get: () => f.echoFb, set: (v) => A.setFx('echoFb', v), def: 0.45 }),
-    knob({ label: 'MASTER', get: () => f.master, set: (v) => A.setFx('master', v), def: 0.85 }),
+    knob({ label: 'MASTER', get: () => f.master, set: (v) => A.setFx('master', v), def: MASTER_UNITY, fmt: (v) => (v < 0.01 ? 'OFF' : `${masterDb(v) >= 0 ? '+' : ''}${masterDb(v).toFixed(1)}dB`) }),
   );
 
   const recB = lit(btn('● REC', 'big rec', () => A.toggleRecord(), undefined, 'M'), () => E.recording);

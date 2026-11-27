@@ -70,6 +70,19 @@ function tapeCurve() {
   return c;
 }
 
+function softClipCurve() {
+  const n = 4096;
+  const c = new Float32Array(n);
+  const k = 0.85; // linear up to about -1.4 dBFS, ceiling 0.95
+  for (let i = 0; i < n; i++) {
+    const x = (i / (n - 1)) * 4 - 2; // input range -2..2
+    const a = Math.abs(x);
+    const y = a <= k ? a : k + (0.95 - k) * Math.tanh((a - k) / (0.95 - k));
+    c[i] = Math.sign(x) * y;
+  }
+  return c;
+}
+
 export class Engine {
   ctx: AudioContext;
   decks: [Deck, Deck];
@@ -162,15 +175,20 @@ export class Engine {
     }
 
     this.master = ctx.createGain();
-    this.master.gain.value = 0.85;
+    this.master.gain.value = 1;
     const limiter = ctx.createDynamicsCompressor();
-    limiter.threshold.value = -4;
-    limiter.knee.value = 2;
-    limiter.ratio.value = 14;
-    limiter.attack.value = 0.003;
-    limiter.release.value = 0.12;
+    // near-brickwall: lets MASTER push past unity without clipping
+    limiter.threshold.value = -1.5;
+    limiter.knee.value = 0;
+    limiter.ratio.value = 20;
+    limiter.attack.value = 0.001;
+    limiter.release.value = 0.08;
     this.tap = ctx.createGain();
-    this.sum.connect(this.master).connect(limiter).connect(this.tap);
+    // the compressor overshoots on fast transients: soft-clip the last dB so nothing passes 0 dBFS
+    const clip = ctx.createWaveShaper();
+    clip.curve = softClipCurve();
+    clip.oversample = '4x';
+    this.sum.connect(this.master).connect(limiter).connect(clip).connect(this.tap);
     this.tap.connect(ctx.destination);
     this.analyser = ctx.createAnalyser();
     this.analyser.fftSize = 2048;

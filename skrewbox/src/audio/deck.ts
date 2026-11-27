@@ -77,6 +77,7 @@ export class Deck {
     this.playing = false;
     this.mode = 'idle';
     this.track = track;
+    this.out.gain.setValueAtTime(track.gain, this.now());
     this.bpm = track.bpm;
     this.anchor = track.anchor;
     this.pausedPos = 0;
