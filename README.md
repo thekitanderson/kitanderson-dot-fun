@@ -5,4 +5,4 @@ Small web toys, one folder per subdomain. Each folder is its own Vercel project
 
 | Folder | Domain |
 | --- | --- |
-| [`skrewbox/`](skrewbox/) | skrewbox.kitanderson.fun |
+| [`skrewbox/`](skrewbox/) | kitanderson.fun (www), skrewbox.vercel.app |
