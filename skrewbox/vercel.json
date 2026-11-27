@@ -2,5 +2,19 @@
   "framework": "vite",
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "skrewbox.com" }],
+      "destination": "https://www.kitanderson.fun/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.skrewbox.com" }],
+      "destination": "https://www.kitanderson.fun/$1",
+      "permanent": true
+    }
+  ]
 }
