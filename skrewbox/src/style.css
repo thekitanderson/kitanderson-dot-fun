@@ -812,3 +812,11 @@ html {
   flex-wrap: wrap;
   gap: 6px 16px;
 }
+.credits-rip {
+  margin: 14px 0 0;
+  font-family: Shrikhand, serif;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  color: #b07cff;
+  text-shadow: 0 0 14px rgba(91, 31, 168, 0.8);
+}
