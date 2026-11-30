@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0b0710" />
+    <title>SKREWBOX Split Test</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Archivo:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --black: #0b0710;
+        --panel: #17101f;
+        --edge: #3a2a4d;
+        --magenta: #ff2a9d;
+        --orange: #ff7a00;
+        --teal: #00e0c6;
+        --red: #ff3348;
+        --cream: #f3e9d2;
+        --dim: #a99bb8;
+      }
+      * { box-sizing: border-box; text-align: left; }
+      body {
+        margin: 0;
+        background: var(--black);
+        color: var(--cream);
+        font: 15px/1.45 Archivo, system-ui, sans-serif;
+      }
+      main { max-width: 860px; padding: 20px 16px 48px; }
+      h1 { font: 44px/1 Shrikhand, serif; color: var(--magenta); margin: 0 0 4px; }
+      .sub { color: var(--dim); margin: 0 0 20px; }
+      section {
+        background: var(--panel);
+        border: 1px solid var(--edge);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+      }
+      h2 { font-size: 11px; letter-spacing: 0.14em; color: var(--dim); margin: 0 0 10px; }
+      .kv { display: grid; grid-template-columns: 190px 1fr; gap: 4px 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+      .kv dt { color: var(--dim); }
+      .kv dd { margin: 0; overflow-wrap: anywhere; }
+      .ok { color: var(--teal); }
+      .bad { color: var(--red); }
+      .warn { color: var(--orange); }
+      button, .filebtn {
+        font: 800 13px Archivo, sans-serif;
+        letter-spacing: 0.06em;
+        color: var(--cream);
+        background: linear-gradient(180deg, #3a2c4a, #241a30);
+        border: 1px solid #000;
+        border-radius: 8px;
+        padding: 9px 14px;
+        cursor: pointer;
+        box-shadow: 0 3px 0 #08050b;
+      }
+      button.primary { background: linear-gradient(180deg, #ff4fb0, #c4127a); color: #fff; }
+      button:disabled { opacity: 0.4; cursor: not-allowed; }
+      .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .bar { height: 10px; background: #050207; border-radius: 5px; overflow: hidden; margin: 10px 0 6px; }
+      .bar > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--magenta), var(--orange)); }
+      .status { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--dim); min-height: 18px; }
+      .verdict { font: 40px/1 Shrikhand, serif; margin: 6px 0 8px; }
+      .verdict.pass { color: var(--teal); }
+      .verdict.fail { color: var(--red); }
+      .stems { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+      .stem { background: #0f0a15; border: 1px solid var(--edge); border-radius: 10px; padding: 10px; }
+      .stem b { display: block; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+      textarea {
+        width: 100%;
+        min-height: 180px;
+        background: #050207;
+        color: var(--cream);
+        border: 1px solid var(--edge);
+        border-radius: 8px;
+        padding: 10px;
+        font: 12px/1.5 'JetBrains Mono', monospace;
+      }
+      input[type='file'] { display: none; }
+      .note { color: var(--dim); font-size: 13px; margin: 8px 0 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>SPLIT TEST</h1>
+      <p class="sub">Feasibility test for SKREWBOX stem separation. Runs entirely in this browser; nothing uploads.</p>
+
+      <section>
+        <h2>1 · THIS COMPUTER</h2>
+        <dl class="kv" id="env"></dl>
+      </section>
+
+      <section>
+        <h2>2 · MODEL (bs_roformer_sw, 6 stems)</h2>
+        <div class="row">
+          <button class="primary" id="load">LOAD MODEL</button>
+          <button id="clear">CLEAR MODEL CACHE</button>
+        </div>
+        <div class="bar"><div id="loadbar"></div></div>
+        <div class="status" id="loadstatus">Not loaded. First load downloads about 351 MB (fp16), then it is cached in this browser.</div>
+        <dl class="kv" id="modelinfo" style="margin-top:10px"></dl>
+      </section>
+
+      <section>
+        <h2>3 · SPLIT A SONG</h2>
+        <div class="row">
+          <label class="filebtn" for="file">CHOOSE SONG</label>
+          <input type="file" id="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.aac,.ogg,.mp4" />
+          <button class="primary" id="split" disabled>SPLIT</button>
+          <span class="status" id="filename">No song chosen.</span>
+        </div>
+        <div class="bar"><div id="splitbar"></div></div>
+        <div class="status" id="splitstatus"></div>
+      </section>
+
+      <section id="resultsec" hidden>
+        <h2>4 · RESULT (limit: 5 minutes per song)</h2>
+        <div class="verdict" id="verdict"></div>
+        <dl class="kv" id="result"></dl>
+      </section>
+
+      <section id="stemsec" hidden>
+        <h2>5 · STEMS</h2>
+        <div class="stems" id="stems"></div>
+        <p class="note">Download encodes a 16-bit WAV on click.</p>
+      </section>
+
+      <section>
+        <h2>6 · REPORT (copy and paste this back)</h2>
+        <textarea id="report" readonly></textarea>
+        <div class="row" style="margin-top:8px"><button id="copy">COPY REPORT</button></div>
+      </section>
+    </main>
+    <script type="module" src="/src/split-test.ts"></script>
+  </body>
+</html>
